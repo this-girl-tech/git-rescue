@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Breaks a throwaway Git repo on purpose, so you can practise fixing it.
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+play="${GIT_RESCUE_DIR:-$root/playground}"
+marker=".git/git-rescue-number"
+
+usage() {
+  cat <<'TXT'
+./practice list      see every rescue
+./practice 1         start rescue 1
+./practice check     see if you fixed it
+./practice answer    show the fix
+TXT
+}
+find_rescue() {
+  [[ "$1" =~ ^[0-9]{1,3}$ ]] || { usage; exit 1; }
+  local found
+  found="$(find "$root/rescues" -maxdepth 1 -type d -name "$(printf '%02d' "$((10#$1))")-*")"
+  [ -n "$found" ] || { echo "There is no rescue $1. Try: ./practice list" >&2; exit 1; }
+  echo "$found"
+}
+current() {
+  [ -f "$play/$marker" ] || { echo "Start one first, for example: ./practice 1" >&2; exit 1; }
+  cat "$play/$marker"
+}
+case "${1:-}" in
+  list)
+    for d in "$root"/rescues/*/; do
+      n="$(basename "$d")"; echo "$((10#${n%%-*})). $(sed -n '1s/^# //p' "$d/README.md")"
+    done ;;
+  check)
+    n="$(current)"; d="$(find_rescue "$n")"
+    if (cd "$play" && bash "$d/check.sh"); then echo "Fixed! Rescue $n done."
+    else echo "Not fixed yet. Goal: $(cat "$d/task.txt")"; exit 1; fi ;;
+  answer)
+    n="$(current)"; d="$(find_rescue "$n")"
+    awk '/^## Fix it/{f=1;next} /^## /{f=0} f' "$d/README.md" | sed '/^```/d;/^$/d' ;;
+  ''|help|-h|--help) usage ;;
+  *)
+    d="$(find_rescue "$1")"
+    # Only ever delete a folder this script made.
+    if [ -e "$play" ]; then
+      [ -f "$play/$marker" ] || { echo "$play exists and was not made by this script, so I left it alone." >&2; exit 1; }
+      rm -rf "$play"
+    fi
+    mkdir -p "$play"; cd "$play"
+    export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+    git init -q; git symbolic-ref HEAD refs/heads/main
+    echo "$1" > "$marker"
+    git config user.name "Practice"; git config user.email "practice@example.com"
+    git config commit.gpgsign false
+    echo "my project" > project.txt; git add .; git commit -qm "First commit"
+    bash -euo pipefail "$d/break.sh"
+    echo "Rescue $1: $(sed -n '1s/^# //p' "$d/README.md")"
+    echo "Goal: $(cat "$d/task.txt")"
+    echo
+    echo "  cd \"$play\""
+    echo
+    echo "When you think it is fixed, come back here and run: ./practice check" ;;
+esac

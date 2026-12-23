@@ -1,0 +1,1 @@
+Undo "Add bug" with a new commit, then push it. The remote is a pretend one on your computer

@@ -1,0 +1,1 @@
+Unstage .env, keep it on disk, and make Git ignore it
