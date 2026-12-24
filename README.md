@@ -112,6 +112,7 @@ Stuck? Run `./practice answer`.
 | 8 | [I pushed a bad commit](rescues/08-undo-a-pushed-commit/README.md) |
 | 9 | [I started a merge and now there are conflicts everywhere](rescues/09-merge-conflict-panic/README.md) |
 | 10 | [I deleted a branch I still needed](rescues/10-deleted-a-branch/README.md) |
+| 11 | [I added a file to .gitignore but Git still tracks it](rescues/11-gitignore-not-working/README.md) |
 
 Everything happens inside a `playground` folder, so your own projects are never touched. It is written for macOS, Linux and Git Bash on Windows. You need Git 2.32 or newer.
 

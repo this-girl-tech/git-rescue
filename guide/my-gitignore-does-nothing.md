@@ -49,6 +49,16 @@ Ignore rules only work on files Git doesn't know yet. This one was committed bef
 
 **Tell your team.** When they pull this commit, Git deletes the file from their folders. That is fine for a log, but not for a settings file they need.
 
+## Practise it
+
+From the main `git-rescue` folder:
+
+```bash
+./practice 11
+```
+
+This breaks a throwaway repo in a similar way. Fix it, then run `./practice check`.
+
 ---
 
 [Previous: I need an old version of one file](i-need-an-old-version-of-one-file.md) · [All 40 problems](../README.md#what-happened) · [Next: I deleted a file many commits ago](i-deleted-a-file-many-commits-ago.md)
