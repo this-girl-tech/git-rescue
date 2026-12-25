@@ -51,6 +51,16 @@ Here is the whole fix in a terminal:
 
 **Copy first, remove second.** If the cherry-pick stops with a conflict, sort that out before you do step 2.
 
+## Practise it
+
+From the main `git-rescue` folder:
+
+```bash
+./practice 12
+```
+
+This breaks a throwaway repo in a similar way. Fix it, then run `./practice check`.
+
 ---
 
 [Previous: I committed to main by mistake](i-committed-to-main-by-mistake.md) · [All 40 problems](../README.md#what-happened) · [Next: I made too many small commits](i-made-too-many-small-commits.md)
