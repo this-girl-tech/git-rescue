@@ -44,6 +44,16 @@ HEAD means "where I am now". It normally points to a branch. When you open a com
 
 **Made commits, then left without a branch?** They aren't lost yet. Find the ID in `git reflog` and run `git branch my-work` with that ID after it.
 
+## Practise it
+
+From the main `git-rescue` folder:
+
+```bash
+./practice 13
+```
+
+This breaks a throwaway repo in a similar way. Fix it, then run `./practice check`.
+
 ---
 
 [Previous: I deleted a branch I still needed](i-deleted-a-branch-i-still-needed.md) · [All 40 problems](../README.md#what-happened) · [Next: My branch has the wrong name](my-branch-has-the-wrong-name.md)

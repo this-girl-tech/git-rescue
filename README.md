@@ -114,6 +114,7 @@ Stuck? Run `./practice answer`.
 | 10 | [I deleted a branch I still needed](rescues/10-deleted-a-branch/README.md) |
 | 11 | [I added a file to .gitignore but Git still tracks it](rescues/11-gitignore-not-working/README.md) |
 | 12 | [I committed to the wrong branch](rescues/12-commit-on-wrong-branch/README.md) |
+| 13 | [Git says I am in detached HEAD state](rescues/13-detached-head/README.md) |
 
 Everything happens inside a `playground` folder, so your own projects are never touched. It is written for macOS, Linux and Git Bash on Windows. You need Git 2.32 or newer.
 
