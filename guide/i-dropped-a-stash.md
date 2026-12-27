@@ -42,6 +42,16 @@ A stash is a commit that isn't on any branch. Dropping it removes it from the li
 
 **You have about two weeks** before Git may delete it. Next time, name your stashes with `git stash push -m "new cart"`, so the list is easier to read.
 
+## Practise it
+
+From the main `git-rescue` folder:
+
+```bash
+./practice 14
+```
+
+This breaks a throwaway repo in a similar way. Fix it, then run `./practice check`.
+
 ---
 
 [Previous: I ran git reset --hard and lost a commit](i-ran-git-reset-hard-and-lost-a-commit.md) · [All 40 problems](../README.md#what-happened) · [Next: I staged a file, then lost it](i-staged-a-file-then-lost-it.md)
