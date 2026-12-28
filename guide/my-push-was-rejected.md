@@ -38,6 +38,16 @@ GitHub only accepts a push that adds to what it already has. `--rebase` takes yo
 
 **Don't reach for `--force`.** It would get your push through by deleting their commit.
 
+## Practise it
+
+From the main `git-rescue` folder:
+
+```bash
+./practice 15
+```
+
+This breaks a throwaway repo in a similar way. Fix it, then run `./practice check`.
+
 ---
 
 [Previous: My stash won't apply](my-stash-wont-apply.md) · [All 40 problems](../README.md#what-happened) · [Next: I pushed a bad commit](i-pushed-a-bad-commit.md)
