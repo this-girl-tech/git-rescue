@@ -41,6 +41,16 @@ Every commit has a full copy of your project. `--source` tells Git which commit 
 
 **This replaces the file in your folder.** If it has edits you want to keep, commit them first.
 
+## Practise it
+
+From the main `git-rescue` folder:
+
+```bash
+./practice 16
+```
+
+This breaks a throwaway repo in a similar way. Fix it, then run `./practice check`.
+
 ---
 
 [Previous: I want to throw away my edits to one file](i-want-to-throw-away-my-edits-to-one-file.md) · [All 40 problems](../README.md#what-happened) · [Next: My .gitignore does nothing](my-gitignore-does-nothing.md)

@@ -1,0 +1,1 @@
+Bring back app.js from two commits ago and commit it
