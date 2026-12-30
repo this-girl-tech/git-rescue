@@ -41,6 +41,16 @@ The soft reset moves your branch back but leaves the final version of every file
 
 **Only join commits you haven't pushed.** Many teams also let GitHub do this for you. The button is called "Squash and merge".
 
+## Practise it
+
+From the main `git-rescue` folder:
+
+```bash
+./practice 17
+```
+
+This breaks a throwaway repo in a similar way. Fix it, then run `./practice check`.
+
 ---
 
 [Previous: I committed to the wrong branch](i-committed-to-the-wrong-branch.md) · [All 40 problems](../README.md#what-happened) · [Next: I put two changes in one commit](i-put-two-changes-in-one-commit.md)
